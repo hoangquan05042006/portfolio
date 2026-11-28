@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nguyen Hoang Quan's portfolio of web design coursework.">
+  <title>Nguyen Hoang Quan | Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f5fb;
+      --paper: #fff;
+      --ink: #111b39;
+      --muted: #485673;
+      --line: #cbd5e7;
+      --accent: #284bc3;
+      --on-accent: #fff;
+      --display: Georgia, 'Times New Roman', serif;
+      --body: system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101629;
+      --paper: #171f36;
+      --ink: #f6f8fe;
+      --muted: #c2cce5;
+      --line: #3a4768;
+      --accent: #becbff;
+      --on-accent: #14203c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--body); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    button { cursor: pointer; font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 69rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--paper); z-index: 2; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .top { border-bottom: 1px solid var(--line); }
+    .navigation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 4.75rem; padding-block: .65rem; }
+    .navigation nav { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.25rem; }
+    .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
+    .button { display: inline-block; border: 1px solid var(--line); border-radius: 100px; background: var(--paper); padding: .55rem .95rem; text-decoration: none; }
+    .button:hover { border-color: var(--accent); }
+    .button[aria-pressed="true"], .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .hero { padding-block: clamp(3.8rem, 10vw, 8rem); }
+    .eyebrow { margin: 0 0 .6rem; color: var(--accent); font-weight: 750; }
+    h1, h2, h3 { margin: 0; line-height: 1.08; }
+    h1, h2 { font-family: var(--display); font-weight: 400; }
+    h1 { font-size: clamp(2.9rem, 8.7vw, 7.1rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(2.25rem, 5vw, 3.6rem); letter-spacing: -.045em; }
+    h3 { font-size: 1.4rem; }
+    .intro { max-width: 35rem; color: var(--muted); font-size: 1.13rem; margin-block: 1.25rem 1.65rem; }
+    .projects { padding-block: 2rem 4rem; border-top: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.25rem; }
+    .card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 1.2rem; overflow: hidden; }
+    .course-card { border-top: .3rem solid var(--accent); }
+    .course-card .card-body { padding: 1.5rem; }
+    .course-card .project-type { color: var(--accent); font-weight: 650; margin: 0 0 .6rem; }
+    .card-body { padding: 1.15rem; display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+    .card-body p, .about p { color: var(--muted); }
+    .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
+    .about { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line); }
+    .about p { max-width: 40rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.2rem; color: var(--muted); }
+    @media (max-width: 42rem) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap navigation">
+      <a class="wordmark" href="#top">Nguyen Hoang Quan</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <button class="button" id="theme" type="button" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="eyebrow">Web Portfolio</p>
+      <h1 id="intro-title">Nguyen Hoang Quan</h1>
+      <p class="intro">My web design coursework, featuring photo galleries built with HTML, CSS, and JavaScript.</p>
+      <a class="button primary" href="#projects">Explore projects</a>
+    </section>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid">
+        <article class="card course-card">
+          <div class="card-body">
+            <p class="project-type">JavaScript and accessibility</p>
+            <h3>Accessible Photo Gallery</h3>
+            <p>An interactive gallery with six photos. Visitors can preview images with a mouse or the keyboard, and each image has descriptive alternative text.</p>
+            <div class="project-links">
+              <a class="button primary" href="https://hoangquan05042006.github.io/accessible-photo-gallery/" aria-label="View Accessible Photo Gallery website">View website</a>
+              <a href="https://github.com/hoangquan05042006/accessible-photo-gallery" aria-label="Source code for Accessible Photo Gallery">Source code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card course-card">
+          <div class="card-body">
+            <p class="project-type">HTML and CSS</p>
+            <h3>Wild Horizons</h3>
+            <p>A landscape gallery that presents nine photographs in a grid with captions, from a quiet alpine lake to the open coast.</p>
+            <div class="project-links">
+              <a class="button primary" href="https://hoangquan05042006.github.io/wild-horizons/" aria-label="View Wild Horizons website">View website</a>
+              <a href="https://github.com/hoangquan05042006/wild-horizons" aria-label="Source code for Wild Horizons">Source code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <p>My name is Nguyen Hoang Quan and I am 20 years old.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Nguyen Hoang Quan</div></footer>
+
+  <script>
+    const themeButton = document.querySelector('#theme');
+    themeButton.addEventListener('click', () => {
+      const darkMode = themeButton.getAttribute('aria-pressed') !== 'true';
+      document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+      themeButton.setAttribute('aria-pressed', String(darkMode));
+    });
+  </script>
+</body>
+</html>
